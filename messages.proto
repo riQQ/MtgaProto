@@ -476,6 +476,8 @@ message CLIPSConfiguration {
 	bool metricsFileAppend = 9;
 	bool logFileAppend = 10;
 	bool enableDynamicConstraintChecking = 11;
+	string instancesFile = 12;
+	string factsFile = 13;
 }
 
 message CancelActionReq {
@@ -1128,6 +1130,7 @@ enum CounterType {
 	Phct220 = 220;
 	Phct221 = 221;
 	Phct222 = 222;
+	Phct223 = 223;
 }
 
 message CreateMatchGameRoomRequest {
@@ -1398,6 +1401,7 @@ enum FailureReason {
 	InvalidGathering = 84;
 	UnexpectedMessageId = 85;
 	InvalidConcession = 86;
+	InvalidNumberOfTargets = 87;
 }
 
 message FinalMatchResult {
@@ -3572,6 +3576,7 @@ enum SubType {
 	PlaceholderSubType555 = 555;
 	PlaceholderSubType556 = 556;
 	PlaceholderSubType557 = 557;
+	PlaceholderSubType558 = 558;
 }
 
 enum SubZoneType {
@@ -3609,11 +3614,6 @@ message Target {
 	HighlightType highlight = 3;
 }
 
-message TargetInfo {
-	TargetType targetType = 1;
-	uint32 targetId = 2;
-}
-
 message TargetSelection {
 	uint32 targetIdx = 1;
 	repeated Target targets = 2;
@@ -3624,12 +3624,7 @@ message TargetSelection {
 	uint32 targetSourceZoneId = 7;
 	uint32 targetingAbilityGrpId = 8;
 	uint32 targetingPlayer = 9;
-}
-
-enum TargetType {
-	None_aaf1 = 0;
-	Player_aaf1 = 1;
-	GameObject = 2;
+	repeated uint32 requiredNumTargets = 10;
 }
 
 message TeamConfig {
